@@ -17,6 +17,17 @@ Cinematic, dark-mode marketing homepage for StoreLens (Shopify analytics SaaS) c
 - Components: /app/frontend/src/components/storelens/ — Nav, Hero, TrustBar, ProblemSolution, Features, Testimonial, Pricing, FinalCTA, Footer, Reveal
 
 ## Implemented (June 2026)
+### PRD Workflow Applied (per uploaded "StoreLens Project Workflow" doc)
+- [x] Reverted brand Digital Heroes → StoreLens (user confirmed full PRD workflow revert)
+- [x] One-liner "See your real numbers — one dashboard, every channel, one source of truth" repeated in hero subhead + final CTA band
+- [x] Problem/Solution renamed "Without StoreLens / With StoreLens", names actual tools replaced (Shopify Analytics, Meta Ads Manager, GA4, Triple Whale, Google Sheets)
+- [x] 3 metrics-first testimonials (4.2x ROAS featured + "+38% net profit visibility" + "6 hrs saved weekly"), stats pulled out visually
+- [x] Mobile hamburger nav (<768px) with ≥44px tap targets
+- [x] Trust bar logos: grayscale with hover-color; qualifier "Trusted by 2,000+ Shopify merchants tracking $10K–$1M / month"
+- [x] Footer low-commitment path ("Watch the 90-sec demo" link)
+- Digital Heroes sections (Services/Work/Process/Story) kept as unmounted files in components/storelens/
+
+### Digital Heroes rebrand (superseded)
 ### Rebrand to Digital Heroes (per user request, inspired by digitalheroesco.com)
 - [x] Renamed brand StoreLens → Digital Heroes (nav, footer, page title)
 - [x] Hero: "We launch brands into new orbits." + agency stats card (2,000+ brands, 55+ countries, $123M+ scaled, 4.9★)

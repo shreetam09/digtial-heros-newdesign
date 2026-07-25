@@ -2,9 +2,9 @@ import { FileSpreadsheet, Layers3, X, Check } from "lucide-react";
 import { Reveal, ChapterLabel } from "./Reveal";
 
 const before = [
-  "Shopify says one number, Meta says another",
-  "Four tabs, two spreadsheets, zero confidence",
-  "Monday mornings lost to manual reporting",
+  "Shopify Analytics says one number, Meta Ads Manager another",
+  "GA4, Triple Whale tabs and two spreadsheets — zero confidence",
+  "Monday mornings lost to manual reporting in Google Sheets",
 ];
 
 const after = [
@@ -29,7 +29,8 @@ export default function ProblemSolution() {
           <Reveal className="md:col-span-5" delay={0.05}>
             <div className="h-full rounded-2xl bg-[#171615] border border-white/5 p-8 lg:p-10" data-testid="before-card">
               <FileSpreadsheet size={20} className="text-[#6b7280] mb-6" />
-              <p className="font-mono-label text-[#6b7280] mb-6">Before — fragmented</p>
+              <p className="font-mono-label text-[#6b7280] mb-2">Without StoreLens</p>
+              <p className="text-xs text-[#6b7280] mb-6">Shopify Analytics · Meta Ads Manager · GA4 · Spreadsheets</p>
               <ul className="space-y-5">
                 {before.map((item) => (
                   <li key={item} className="flex items-start gap-3 text-[15px] text-[#9ca3af] leading-relaxed">
@@ -45,7 +46,7 @@ export default function ProblemSolution() {
             <div className="h-full rounded-2xl glass p-8 lg:p-10" data-testid="after-card">
               <Layers3 size={20} className="text-[#fe2c02] mb-6" />
               <p className="font-mono-label text-white mb-6">
-                After — <span className="text-[#fe2c02]">StoreLens</span>
+                With <span className="text-[#fe2c02]">StoreLens</span>
               </p>
               <ul className="space-y-5">
                 {after.map((item) => (

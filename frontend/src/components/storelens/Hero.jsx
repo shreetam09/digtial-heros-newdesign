@@ -4,15 +4,10 @@ import { Play, ArrowDown } from "lucide-react";
 
 const ATMOSPHERE =
   "https://static.prod-images.emergentagent.com/jobs/2435e7ea-bd9b-4fb4-8bbb-6537fe54a768/images/13cb6720b279fe8688cdb2bd5ca451774d0856be7b0b7e6e85f48ceb1c0802cf.jpeg";
+const DASHBOARD =
+  "https://static.prod-images.emergentagent.com/jobs/2435e7ea-bd9b-4fb4-8bbb-6537fe54a768/images/85723c406ef4deae808d4c8ef24aba33fc2ddc28b661c80eb31c209d563f0119.jpeg";
 
-const lines = ["We launch brands", "into new orbits."];
-
-const stats = [
-  { value: "2,000+", label: "Brands built" },
-  { value: "55+", label: "Countries" },
-  { value: "$123M+", label: "Revenue scaled" },
-  { value: "4.9★", label: "Avg rating" },
-];
+const lines = ["Know your real ROAS", "in one dashboard."];
 
 const scrollToSignup = () => document.getElementById("signup")?.scrollIntoView({ behavior: "smooth" });
 
@@ -37,7 +32,7 @@ export default function Hero() {
           transition={{ duration: 1, delay: 1.3 }}
           className="font-mono-label text-[#9ca3af] mb-8"
         >
-          Software · Web · App development
+          Analytics for Shopify merchants
         </motion.p>
 
         <h1 className="font-display text-5xl sm:text-6xl lg:text-[76px] leading-[1.04] text-white" data-testid="hero-headline">
@@ -51,7 +46,7 @@ export default function Hero() {
               >
                 {i === 1 ? (
                   <>
-                    into new <span className="italic">orbits</span><span className="text-[#fe2c02]">.</span>
+                    in <span className="italic">one</span> dashboard<span className="text-[#fe2c02]">.</span>
                   </>
                 ) : (
                   line
@@ -67,8 +62,7 @@ export default function Hero() {
           transition={{ duration: 0.9, delay: 1.1, ease: [0.22, 1, 0.36, 1] }}
           className="mt-7 max-w-xl text-base md:text-lg text-[#d1d5db] leading-relaxed"
         >
-          Digital Heroes builds custom software, websites, web & mobile apps,
-          Shopify stores and SaaS — 2,000+ brands shipped across 55+ countries.
+          See your real numbers — one dashboard, every channel, one source of truth.
         </motion.p>
 
         <motion.div
@@ -82,7 +76,7 @@ export default function Hero() {
             className="btn-pill bg-white text-black text-sm font-medium px-7 py-3.5"
             data-testid="hero-start-free-btn"
           >
-            Start a project
+            Start free — no credit card
           </button>
           <button
             className="group flex items-center gap-3 text-sm text-[#d1d5db] hover:text-white transition-colors duration-300"
@@ -91,7 +85,7 @@ export default function Hero() {
             <span className="w-10 h-10 rounded-full glass flex items-center justify-center group-hover:bg-white/10 transition-colors duration-300">
               <Play size={13} fill="currentColor" />
             </span>
-            Watch our story
+            Watch 90-sec demo
           </button>
         </motion.div>
 
@@ -100,24 +94,15 @@ export default function Hero() {
           initial={{ opacity: 0, y: 80, rotateX: 10 }}
           animate={{ opacity: 1, y: 0, rotateX: 0 }}
           transition={{ duration: 1.3, delay: 1.5, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-24 w-full [perspective:1200px]"
+          className="mt-20 w-full [perspective:1200px]"
         >
-          <div className="glass rounded-2xl grid grid-cols-2 lg:grid-cols-4 divide-x divide-white/5" data-testid="hero-stats-card">
-            {stats.map((s) => (
-              <div key={s.label} className="p-7 lg:p-9">
-                <p className="font-stat text-3xl lg:text-4xl font-semibold">
-                  {s.value.includes("★") ? (
-                    <>
-                      {s.value.replace("★", "")}
-                      <span className="text-[#fe2c02]">★</span>
-                    </>
-                  ) : (
-                    s.value
-                  )}
-                </p>
-                <p className="font-mono-label text-[#6b7280] mt-3">{s.label}</p>
-              </div>
-            ))}
+          <div className="glass rounded-2xl p-2.5 lg:p-3 max-w-4xl mx-auto" data-testid="hero-dashboard-card">
+            <img
+              src={DASHBOARD}
+              alt="StoreLens unified revenue dashboard"
+              className="w-full rounded-xl border border-white/5"
+              loading="eager"
+            />
           </div>
         </motion.div>
 

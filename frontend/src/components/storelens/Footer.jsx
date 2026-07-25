@@ -1,6 +1,6 @@
 const cols = [
-  { title: "Services", links: ["Web Development", "Shopify", "SaaS"] },
-  { title: "Company", links: ["Work", "Team", "Journal"] },
+  { title: "Product", links: ["Overview", "Integrations", "Changelog"] },
+  { title: "Company", links: ["About", "Blog", "Contact"] },
   { title: "Legal", links: ["Privacy", "Terms", "Security"] },
 ];
 
@@ -12,12 +12,18 @@ export default function Footer() {
           <div className="col-span-2 md:col-span-6">
             <div className="flex items-center gap-2.5 mb-4">
               <span className="w-2 h-2 rounded-full bg-[#fe2c02]" />
-              <span className="font-stat font-semibold tracking-tight text-[15px]">Digital Heroes</span>
+              <span className="font-stat font-semibold tracking-tight text-[15px]">StoreLens</span>
             </div>
             <p className="text-[13px] text-[#6b7280] max-w-xs leading-relaxed">
-              Custom software, websites, web & mobile apps, Shopify stores and SaaS.
-              Senior NY + Delhi team.
+              See your real numbers. One dashboard, every channel, one source of truth.
             </p>
+            <button
+              onClick={() => document.getElementById("signup")?.scrollIntoView({ behavior: "smooth" })}
+              className="mt-6 text-[13px] text-[#9ca3af] hover:text-white underline underline-offset-4 transition-colors duration-300"
+              data-testid="footer-demo-link"
+            >
+              Watch the 90-sec demo →
+            </button>
           </div>
           {cols.map((c) => (
             <div key={c.title} className="md:col-span-2">
@@ -38,8 +44,8 @@ export default function Footer() {
           ))}
         </div>
         <div className="mt-14 pt-8 border-t border-white/5 flex flex-col sm:flex-row justify-between gap-4">
-          <p className="text-xs text-[#6b7280]">© 2026 Digital Heroes. All rights reserved.</p>
-          <p className="font-mono-label text-[#6b7280]">New York · Delhi · London · Sydney · Lucknow</p>
+          <p className="text-xs text-[#6b7280]">© 2026 StoreLens, Inc. All rights reserved.</p>
+          <p className="font-mono-label text-[#6b7280]">Built for merchants</p>
         </div>
       </div>
     </footer>

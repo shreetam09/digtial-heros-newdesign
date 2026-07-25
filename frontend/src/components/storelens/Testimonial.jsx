@@ -10,7 +10,7 @@ export default function Testimonial() {
         <Reveal>
           <ChapterLabel number="05" label="Proof" />
         </Reveal>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-end">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-end mb-16 lg:mb-20">
           <Reveal className="lg:col-span-7">
             <p className="font-stat text-[96px] sm:text-[130px] lg:text-[170px] font-bold leading-none tracking-tight" data-testid="testimonial-stat">
               4.2<span className="text-[#fe2c02]">x</span>
@@ -36,7 +36,58 @@ export default function Testimonial() {
             </div>
           </Reveal>
         </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {more.map((t, i) => (
+            <Reveal key={t.name} delay={0.1 + i * 0.1}>
+              <div
+                className="h-full rounded-2xl bg-[#171615] border border-white/5 p-8 lg:p-10"
+                data-testid={`testimonial-card-${i + 2}`}
+              >
+                <p className="font-stat text-4xl lg:text-5xl font-semibold">
+                  {t.stat}<span className="text-[#fe2c02]">{t.statAccent}</span>
+                </p>
+                <p className="font-mono-label text-[#6b7280] mt-3 mb-7">{t.statLabel}</p>
+                <blockquote className="text-[15px] text-[#9ca3af] leading-relaxed font-display italic text-lg">
+                  "{t.quote}"
+                </blockquote>
+                <div className="mt-7 flex items-center gap-3.5">
+                  <span className="w-10 h-10 rounded-full bg-[#262828] border border-white/10 flex items-center justify-center font-stat text-xs font-semibold text-[#d1d5db]">
+                    {t.initials}
+                  </span>
+                  <div>
+                    <p className="text-sm font-medium text-white">{t.name}</p>
+                    <p className="text-xs text-[#6b7280] mt-0.5">{t.title}</p>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );
 }
+
+const more = [
+  {
+    stat: "+38",
+    statAccent: "%",
+    statLabel: "net profit visibility",
+    quote:
+      "Our blended margin was a guess before. Now finance and marketing argue from the same number — and the number is right.",
+    initials: "MC",
+    name: "Maya Chen",
+    title: "Marketing Lead, Bask Atelier — 4 channels",
+  },
+  {
+    stat: "6",
+    statAccent: " hrs",
+    statLabel: "saved weekly on reporting",
+    quote:
+      "Twelve client stores, one login. The Monday report builds itself and my team starts the week on strategy, not spreadsheets.",
+    initials: "JO",
+    name: "James Okafor",
+    title: "Agency Operator, Meridian Growth — 12 stores",
+  },
+];

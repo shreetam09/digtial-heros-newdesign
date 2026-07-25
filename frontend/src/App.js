@@ -6,10 +6,10 @@ import { Toaster } from "sonner";
 import Nav from "@/components/storelens/Nav";
 import Hero from "@/components/storelens/Hero";
 import TrustBar from "@/components/storelens/TrustBar";
-import Services from "@/components/storelens/Services";
-import Work from "@/components/storelens/Work";
-import Process from "@/components/storelens/Process";
-import Story from "@/components/storelens/Story";
+import ProblemSolution from "@/components/storelens/ProblemSolution";
+import Features from "@/components/storelens/Features";
+import Testimonial from "@/components/storelens/Testimonial";
+import Pricing from "@/components/storelens/Pricing";
 import FinalCTA from "@/components/storelens/FinalCTA";
 import Footer from "@/components/storelens/Footer";
 
@@ -29,15 +29,15 @@ const Home = () => {
   }, []);
 
   return (
-    <div className="grain" data-testid="digitalheroes-home">
+    <div className="grain" data-testid="storelens-home">
       <Nav />
       <main>
         <Hero />
         <TrustBar />
-        <Services />
-        <Work />
-        <Process />
-        <Story />
+        <ProblemSolution />
+        <Features />
+        <Testimonial />
+        <Pricing />
         <FinalCTA />
       </main>
       <Footer />

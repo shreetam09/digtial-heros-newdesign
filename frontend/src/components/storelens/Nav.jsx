@@ -1,16 +1,19 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
+import { Menu, X } from "lucide-react";
 
 const scrollTo = (id) => {
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 };
 
 const links = [
-  { label: "Services", id: "services" },
-  { label: "Work", id: "work" },
-  { label: "About", id: "about" },
+  { label: "Product", id: "features" },
+  { label: "Pricing", id: "pricing" },
+  { label: "Customers", id: "testimonial" },
 ];
 
 export default function Nav() {
+  const [open, setOpen] = useState(false);
   return (
     <motion.header
       initial={{ y: -60, opacity: 0 }}
@@ -26,7 +29,7 @@ export default function Nav() {
           data-testid="nav-logo"
         >
           <span className="w-2 h-2 rounded-full bg-[#fe2c02]" />
-          <span className="font-stat font-semibold tracking-tight text-[15px]">Digital Heroes</span>
+          <span className="font-stat font-semibold tracking-tight text-[15px]">StoreLens</span>
         </button>
 
         <nav className="hidden md:flex items-center gap-10">
@@ -48,17 +51,47 @@ export default function Nav() {
             className="btn-pill hidden sm:block text-[13px] text-[#d1d5db] hover:text-white px-4 py-2"
             data-testid="nav-login-btn"
           >
-            Contact
+            Log in
           </button>
           <button
             onClick={() => scrollTo("signup")}
-            className="btn-pill bg-white text-black text-[13px] font-medium px-5 py-2.5"
+            className="btn-pill hidden md:block bg-white text-black text-[13px] font-medium px-5 py-2.5"
             data-testid="nav-start-trial-btn"
           >
-            Start a project
+            Start free trial
+          </button>
+          <button
+            onClick={() => setOpen(!open)}
+            className="md:hidden w-11 h-11 flex items-center justify-center text-white"
+            aria-label="Toggle menu"
+            data-testid="nav-hamburger-btn"
+          >
+            {open ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </div>
+
+      {open && (
+        <div className="md:hidden bg-black/90 backdrop-blur-xl border-b border-white/10 px-6 py-4" data-testid="mobile-menu">
+          {links.map((l) => (
+            <button
+              key={l.id}
+              onClick={() => { scrollTo(l.id); setOpen(false); }}
+              className="block w-full text-left py-3 min-h-[44px] text-[15px] text-[#d1d5db] hover:text-white transition-colors duration-300"
+              data-testid={`mobile-nav-link-${l.label.toLowerCase()}`}
+            >
+              {l.label}
+            </button>
+          ))}
+          <button
+            onClick={() => { scrollTo("signup"); setOpen(false); }}
+            className="btn-pill mt-3 w-full bg-white text-black text-sm font-medium py-3 min-h-[44px]"
+            data-testid="mobile-start-trial-btn"
+          >
+            Start free trial
+          </button>
+        </div>
+      )}
     </motion.header>
   );
 }
