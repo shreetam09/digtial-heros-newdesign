@@ -17,6 +17,15 @@ Cinematic, dark-mode marketing homepage for StoreLens (Shopify analytics SaaS) c
 - Components: /app/frontend/src/components/storelens/ — Nav, Hero, TrustBar, ProblemSolution, Features, Testimonial, Pricing, FinalCTA, Footer, Reveal
 
 ## Implemented (June 2026)
+### Rebrand to Digital Heroes (per user request, inspired by digitalheroesco.com)
+- [x] Renamed brand StoreLens → Digital Heroes (nav, footer, page title)
+- [x] Hero: "We launch brands into new orbits." + agency stats card (2,000+ brands, 55+ countries, $123M+ scaled, 4.9★)
+- [x] Trust marquee: credential badges (Shopify Premier Partner, Upwork Top Rated Plus, Trustpilot, Clutch, UN Global, DUNS)
+- [x] New sections: Services (8 numbered editorial rows), Work (Emani/Big Game Sports/Noble Paris case-study cards), Process (5 acts Discover→Optimize), Story (founder quote + 2017–2026 timeline)
+- [x] Final CTA rebranded: "Ready for liftoff?" — same lead form → MongoDB
+- [x] Removed: ProblemSolution, Features, Testimonial, Pricing sections (files kept, unmounted)
+
+### Original StoreLens MVP
 - [x] Sticky nav with smooth-scroll links + pill CTA
 - [x] Kinetic hero: masked line reveal H1, parallax atmosphere bg, floating glass dashboard card (3D entrance)
 - [x] Trust bar with slow editorial marquee (8 fictional merchant wordmarks)

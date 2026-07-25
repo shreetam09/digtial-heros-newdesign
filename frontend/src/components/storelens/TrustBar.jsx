@@ -2,14 +2,14 @@ import Marquee from "react-fast-marquee";
 import { Reveal } from "./Reveal";
 
 const brands = [
-  "NOVEL & CO",
-  "Alpine Supply",
-  "KAIROS",
-  "Fern + Field",
-  "Studio Meridian",
-  "Bask Atelier",
-  "ORDO",
-  "Harbor Goods",
+  "Shopify Premier Partner",
+  "Upwork Top Rated Plus",
+  "Trustpilot 5★",
+  "Clutch Top 1000",
+  "UN Global Tier 1",
+  "DUNS Registered",
+  "GoodFirms",
+  "DesignRush",
 ];
 
 export default function TrustBar() {
@@ -17,7 +17,7 @@ export default function TrustBar() {
     <section className="py-20 md:py-24 bg-[#0f0d0d] hairline-t" data-testid="trust-bar">
       <Reveal>
         <p className="text-center font-mono-label text-[#6b7280] mb-12">
-          Trusted by 2,400+ Shopify stores doing $10K–$1M / month
+          awarded · certified · recognized
         </p>
       </Reveal>
       <Marquee speed={28} gradient gradientColor="#0f0d0d" gradientWidth={160} autoFill>

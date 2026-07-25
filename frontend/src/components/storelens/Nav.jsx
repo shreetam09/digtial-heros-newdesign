@@ -5,9 +5,9 @@ const scrollTo = (id) => {
 };
 
 const links = [
-  { label: "Product", id: "features" },
-  { label: "Pricing", id: "pricing" },
-  { label: "Customers", id: "testimonial" },
+  { label: "Services", id: "services" },
+  { label: "Work", id: "work" },
+  { label: "About", id: "about" },
 ];
 
 export default function Nav() {
@@ -26,7 +26,7 @@ export default function Nav() {
           data-testid="nav-logo"
         >
           <span className="w-2 h-2 rounded-full bg-[#fe2c02]" />
-          <span className="font-stat font-semibold tracking-tight text-[15px]">StoreLens</span>
+          <span className="font-stat font-semibold tracking-tight text-[15px]">Digital Heroes</span>
         </button>
 
         <nav className="hidden md:flex items-center gap-10">
@@ -48,14 +48,14 @@ export default function Nav() {
             className="btn-pill hidden sm:block text-[13px] text-[#d1d5db] hover:text-white px-4 py-2"
             data-testid="nav-login-btn"
           >
-            Log in
+            Contact
           </button>
           <button
             onClick={() => scrollTo("signup")}
             className="btn-pill bg-white text-black text-[13px] font-medium px-5 py-2.5"
             data-testid="nav-start-trial-btn"
           >
-            Start free trial
+            Start a project
           </button>
         </div>
       </div>
