@@ -146,8 +146,7 @@ async def register(payload: RegisterInput, response: Response):
 @auth_router.post("/login")
 async def login(payload: LoginInput, request: Request, response: Response):
     email = payload.email.lower()
-    ip = request.client.host if request.client else "unknown"
-    identifier = f"{ip}:{email}"
+    identifier = email
     await check_lockout(identifier)
     user = await db.users.find_one({"email": email})
     if not user or not user.get("password_hash") or not verify_password(payload.password, user["password_hash"]):

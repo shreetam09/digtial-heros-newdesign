@@ -17,6 +17,17 @@ Cinematic, dark-mode marketing homepage for StoreLens (Shopify analytics SaaS) c
 - Components: /app/frontend/src/components/storelens/ — Nav, Hero, TrustBar, ProblemSolution, Features, Testimonial, Pricing, FinalCTA, Footer, Reveal
 
 ## Implemented (June 2026)
+### Authentication (dual) — Emergent Google OAuth + Email/Password
+- [x] Email/password: register, login (JWT access 15m + refresh 7d httpOnly cookies), bcrypt, brute-force lockout (5 fails = 15 min, email-based identifier), refresh, logout
+- [x] Emergent-managed Google OAuth: /api/auth/session exchange, session_token cookie (7d) in user_sessions collection, AuthCallback hash handling
+- [x] Unified get_current_user: session_token cookie → Bearer → JWT access cookie; users collection shared (user_id uuid pattern, _id excluded)
+- [x] Admin seeded on startup: admin@storelens.io / StoreLens#Admin2026 (backend/.env); Mongo indexes (users.email unique, sessions, attempts)
+- [x] Frontend: AuthProvider context, /login page (email/password + Continue with Google), protected /dashboard (leads table, logout), Nav "Log in" → /login
+- [x] GET /api/leads now auth-protected; POST /api/leads remains public
+- [x] Tested: iteration_2 — 19 pass + lockout bug found & fixed (verified 429); regression suite at /app/backend/tests/
+- Deferred: forgot/reset password endpoints (no email sending configured)
+- Docs: /app/auth_testing.md, /app/memory/test_credentials.md
+
 ### PRD Workflow Applied (per uploaded "StoreLens Project Workflow" doc)
 - [x] Reverted brand Digital Heroes → StoreLens (user confirmed full PRD workflow revert)
 - [x] One-liner "See your real numbers — one dashboard, every channel, one source of truth" repeated in hero subhead + final CTA band
