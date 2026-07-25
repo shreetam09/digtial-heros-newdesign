@@ -1,8 +1,12 @@
 import { useEffect } from "react";
 import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Lenis from "lenis";
 import { Toaster } from "sonner";
+import { AuthProvider } from "@/context/AuthContext";
+import AuthCallback from "@/pages/AuthCallback";
+import Login from "@/pages/Login";
+import Dashboard from "@/pages/Dashboard";
 import Nav from "@/components/storelens/Nav";
 import Hero from "@/components/storelens/Hero";
 import TrustBar from "@/components/storelens/TrustBar";
@@ -45,14 +49,29 @@ const Home = () => {
   );
 };
 
+function AppRouter() {
+  const location = useLocation();
+  // Check URL fragment for session_id synchronously during render (prevents race conditions)
+  if (location.hash?.includes("session_id=")) {
+    return <AuthCallback />;
+  }
+  return (
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/dashboard" element={<Dashboard />} />
+    </Routes>
+  );
+}
+
 function App() {
   return (
     <div className="App">
       <Toaster theme="dark" position="bottom-right" />
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />} />
-        </Routes>
+        <AuthProvider>
+          <AppRouter />
+        </AuthProvider>
       </BrowserRouter>
     </div>
   );

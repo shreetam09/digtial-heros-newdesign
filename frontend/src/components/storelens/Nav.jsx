@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { useNavigate } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 
 const scrollTo = (id) => {
@@ -14,6 +15,7 @@ const links = [
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
+  const navigate = useNavigate();
   return (
     <motion.header
       initial={{ y: -60, opacity: 0 }}
@@ -47,7 +49,7 @@ export default function Nav() {
 
         <div className="flex items-center gap-3">
           <button
-            onClick={() => scrollTo("signup")}
+            onClick={() => navigate("/login")}
             className="btn-pill hidden sm:block text-[13px] text-[#d1d5db] hover:text-white px-4 py-2"
             data-testid="nav-login-btn"
           >

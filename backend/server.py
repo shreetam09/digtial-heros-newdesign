@@ -1,4 +1,4 @@
-from fastapi import FastAPI, APIRouter, HTTPException
+from fastapi import FastAPI, APIRouter, HTTPException, Depends
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -13,9 +13,8 @@ from datetime import datetime, timezone
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
-mongo_url = os.environ['MONGO_URL']
-client = AsyncIOMotorClient(mongo_url)
-db = client[os.environ['DB_NAME']]
+from database import client, db
+from auth import auth_router, get_current_user, seed_admin, ensure_indexes
 
 app = FastAPI()
 api_router = APIRouter(prefix="/api")
@@ -49,12 +48,19 @@ async def create_lead(payload: LeadCreate):
 
 
 @api_router.get("/leads", response_model=List[Lead])
-async def list_leads():
+async def list_leads(user: dict = Depends(get_current_user)):
     docs = await db.leads.find({}, {"_id": 0}).to_list(1000)
     return docs
 
 
+api_router.include_router(auth_router)
 app.include_router(api_router)
+
+
+@app.on_event("startup")
+async def startup():
+    await ensure_indexes()
+    await seed_admin()
 
 app.add_middleware(
     CORSMiddleware,

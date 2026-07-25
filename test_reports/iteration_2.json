@@ -1,0 +1,43 @@
+{
+  "summary": "Comprehensive testing of dual-auth (email/password + Emergent Google OAuth) plus protected /api/leads. Backend: 19 pytest cases pass + 1 xfail documenting a real lockout bug. Frontend: /login renders, admin login → /dashboard with welcome + leads table, /dashboard redirects unauth to /login, Google button navigates to auth.emergentagent.com (chains to Google OAuth), logout returns to /login, Google session simulation via Mongo insertion works end-to-end. Homepage regression OK. POST /api/leads remains public.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "POST /api/auth/login", "issue": "Brute-force lockout does not trigger. In backend/auth.py the lockout identifier is `f\"{request.client.host}:{email}\"`. Behind the Kubernetes ingress, requests arrive from multiple upstream IPs (verified in Mongo login_attempts collection: same email produced entries under 10.219.52.74 AND 10.219.52.110 simultaneously). Failure count is split across identifiers so 5-fail threshold is never reached; 10+ wrong passwords in a row still return 401, never 429. This defeats the stated brute-force protection.", "priority": "HIGH"}
+    ],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Homepage (public/index.html)", "issues": ["Browser tab <title> is 'Digital Heroes — Software, Web & App Development' (stale template default). Should be 'StoreLens — Analytics for Shopify Merchants' or similar."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_auth.py",
+    "/app/backend/tests/test_leads.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Fix backend lockout: change `identifier` in auth.py `login()` from `f\"{ip}:{email}\"` to just `email.lower()` (or use trusted X-Forwarded-For if per-IP tracking is required). Currently 5-fail lockout NEVER triggers behind the ingress.",
+    "Update /app/frontend/public/index.html <title> to StoreLens branding."
+  ],
+  "critical_code_review_comments": [
+    "auth.py: lockout identifier includes request.client.host which is the internal ingress upstream (not the real client IP), rendering brute-force protection ineffective. Use email-only or read X-Forwarded-For with a trusted proxy list.",
+    "server.py CORS: `allow_origins=os.environ.get('CORS_ORIGINS','*').split(',')` — the '*' default combined with allow_credentials=True is invalid per CORS spec and would silently break credentialed requests if env var is missing. Currently .env has explicit origins so fine, but remove default or fail-fast.",
+    "auth.py refresh(): new access_token is deterministic within same UTC second (JWT payload identical) — clients calling refresh within 1s get same token. Consider adding a `jti` claim.",
+    "AuthContext logout(): sets user to `false` (boolean). This works because Dashboard checks `user === false`, but is fragile — prefer `null` and treat null/undefined uniformly.",
+    "server.py uses deprecated `@app.on_event(\"startup\"/\"shutdown\")` — should migrate to FastAPI lifespan context manager."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_auth.py (new — 12 auth cases)",
+    "/app/backend/tests/test_leads.py (updated: list-leads test now uses admin auth; added unauth-401 case)"
+  ],
+  "success_rate": {"backend": "95% (19/19 pass, 1 xfail documenting real bug)", "frontend": "100% of testable flows (Google OAuth complete flow cannot be automated per spec)"},
+  "test_credentials": "Admin: admin@storelens.io / StoreLens#Admin2026 (from /app/memory/test_credentials.md — verified working). testuser1@storelens.io / password123 also present.",
+  "seed_data_creation": "Multiple TEST_*@storelens-test.io leads and users created during runs. Test users prefixed 'test_' and 'TEST_'. Google-session simulation users (test.user.*@example.com) are cleaned up in fixture teardown.",
+  "retest_needed": true,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend regression suite = /app/backend/tests/test_auth.py + test_leads.py. Run: `pytest /app/backend/tests/ -v`. The lockout xfail should flip to strict PASS once main agent changes identifier to email-only in auth.py:150. Google OAuth full flow requires DB-inserted session_token (see /app/auth_testing.md Part B) — already covered by test_me_with_bearer_session_token and frontend test_google_session_simulation.",
+  "rca of the issue": "LOCKOUT BUG RCA: (1) Reproduce: POST /api/auth/login with a valid email + wrong password 6 times → all return 401 (should be 401×5 then 429). (2) Root cause: `identifier = f\"{request.client.host}:{email}\"` in auth.py login(). Under Kubernetes ingress, `request.client.host` returns the ingress-controller pod IP which rotates between multiple upstreams (observed: 10.219.52.74 and 10.219.52.110 for the same test run). Attempts are counted separately per (upstream_ip, email) tuple so no single tuple ever reaches 5. (3) Mitigation: identifier should be `email.lower()` only. If per-IP throttling is desired, read `request.headers.get('X-Forwarded-For', '').split(',')[0].strip()` — but this must be paired with a trusted-proxy allowlist to prevent spoofing."
+}

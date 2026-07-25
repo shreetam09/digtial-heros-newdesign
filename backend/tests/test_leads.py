@@ -69,14 +69,22 @@ def test_create_lead_missing_name():
     assert r.status_code == 422
 
 
-# --- GET /api/leads returns list including created lead
-def test_list_leads_contains_created(unique_email):
+# --- GET /api/leads (now requires auth). Verify unauth 401 and authed list contains created.
+def test_list_leads_unauth_401():
     r = requests.get(f"{API}/leads", timeout=15)
+    assert r.status_code == 401
+
+
+def test_list_leads_contains_created(unique_email):
+    s = requests.Session()
+    lr = s.post(f"{API}/auth/login", json={"email": "admin@storelens.io", "password": "StoreLens#Admin2026"}, timeout=15)
+    assert lr.status_code == 200, lr.text
+    r = s.get(f"{API}/leads", timeout=15)
     assert r.status_code == 200
     leads = r.json()
     assert isinstance(leads, list)
     emails = [l.get("email") for l in leads]
-    assert unique_email in emails
+    assert unique_email.lower() in [e.lower() for e in emails]
     # ensure no mongo _id leaked
     for l in leads[:5]:
         assert "_id" not in l
