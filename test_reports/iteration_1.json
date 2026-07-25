@@ -1,0 +1,30 @@
+{
+  "summary": "Full backend + frontend E2E testing of StoreLens marketing homepage completed. All 6 pytest backend tests pass (root, create, duplicate 409, invalid email 422, missing name 422, list). All frontend flows verified: page load, all sections visible, hero headline correct, nav smooth-scroll to sections, nav-start-trial + hero-start-free buttons scroll to signup, empty-form toast, duplicate-email toast (409), and successful signup showing 'You're in.' success state persisted to MongoDB.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_leads.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "FinalCTA form relies on native HTML5 email validation (type=email) so an obviously invalid email like 'notanemail' is blocked by the browser before hitting the API; the 422 toast branch is therefore rarely exercised in real UX. Consider explicit client-side regex validation to guarantee a friendly toast for edge cases (e.g., 'a@b') that pass native check but fail EmailStr.",
+    "server.py uses deprecated @app.on_event('shutdown') — migrate to FastAPI lifespan handlers.",
+    "No index on leads.email in MongoDB — duplicate check works via find_one but a unique index would harden it against race conditions.",
+    "'Watch 90-sec demo' button (hero-watch-demo-btn) is intentionally non-functional per spec — acceptable."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_leads.py"
+  ],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "test_credentials": "N/A - public site, no auth",
+  "seed_data_creation": "Added TEST_<uuid>@storelens-test.io and e2e_<ts>@storelens-test.io leads to MongoDB. test@storelens.io pre-existing (used for duplicate 409 assertion).",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Backend tests live at /app/backend/tests/test_leads.py; run with pytest. Frontend uses Lenis smooth scroll + framer-motion so allow ~2s waits after scroll actions. The 'invalid email' 422 toast branch is guarded by native input type=email HTML5 validation — not a bug.",
+  "rca of the issue": "No bugs found."
+}
