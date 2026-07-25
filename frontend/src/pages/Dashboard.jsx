@@ -37,7 +37,7 @@ export default function Dashboard() {
         <div className="max-w-[1280px] mx-auto px-6 lg:px-10 h-16 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2.5" data-testid="dashboard-logo-link">
             <span className="w-2 h-2 rounded-full bg-[#fe2c02]" />
-            <span className="font-stat font-semibold tracking-tight text-[15px] text-white">StoreLens</span>
+            <span className="font-stat font-semibold tracking-tight text-[15px] text-white">Digital Heroes</span>
           </Link>
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-3">
@@ -73,11 +73,11 @@ export default function Dashboard() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-12">
           <div className="glass rounded-2xl p-7" data-testid="dashboard-leads-count">
             <p className="font-stat text-4xl font-semibold text-white">{leads ? leads.length : "—"}</p>
-            <p className="font-mono-label text-[#6b7280] mt-3">Trial signups</p>
+            <p className="font-mono-label text-[#6b7280] mt-3">Leads captured</p>
           </div>
           <div className="rounded-2xl bg-[#171615] border border-white/5 p-7">
-            <p className="font-stat text-4xl font-semibold text-white">14</p>
-            <p className="font-mono-label text-[#6b7280] mt-3">Trial days left</p>
+            <p className="font-stat text-4xl font-semibold text-white">5</p>
+            <p className="font-mono-label text-[#6b7280] mt-3">Offices</p>
           </div>
           <div className="rounded-2xl bg-[#171615] border border-white/5 p-7">
             <p className="font-stat text-4xl font-semibold text-white">{user.role === "admin" ? "Admin" : "Member"}</p>

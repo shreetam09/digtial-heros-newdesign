@@ -16,6 +16,8 @@ Cinematic, dark-mode marketing homepage for StoreLens (Shopify analytics SaaS) c
 - Fonts: Cormorant Garamond 300 (display), Manrope (body), Inter tabular (stats), JetBrains Mono (micro-labels)
 - Components: /app/frontend/src/components/storelens/ — Nav, Hero, TrustBar, ProblemSolution, Features, Testimonial, Pricing, FinalCTA, Footer, Reveal
 
+## Current Brand State (June 2026): DIGITAL HEROES agency homepage (user's final choice). Auth (Google + email/password) is brand-independent and unchanged. StoreLens sections (ProblemSolution, Features, Testimonial, Pricing) kept unmounted in components/storelens/.
+
 ## Implemented (June 2026)
 ### Authentication (dual) — Emergent Google OAuth + Email/Password
 - [x] Email/password: register, login (JWT access 15m + refresh 7d httpOnly cookies), bcrypt, brute-force lockout (5 fails = 15 min, email-based identifier), refresh, logout

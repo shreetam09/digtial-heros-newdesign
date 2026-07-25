@@ -58,7 +58,7 @@ export default function Login() {
       <div className="w-full max-w-md">
         <Link to="/" className="flex items-center gap-2.5 mb-10 justify-center" data-testid="login-logo-link">
           <span className="w-2 h-2 rounded-full bg-[#fe2c02]" />
-          <span className="font-stat font-semibold tracking-tight text-[15px] text-white">StoreLens</span>
+          <span className="font-stat font-semibold tracking-tight text-[15px] text-white">Digital Heroes</span>
         </Link>
 
         <div className="glass rounded-2xl p-8 lg:p-10">

@@ -40,13 +40,13 @@ export default function FinalCTA() {
         <Reveal>
           <div className="rounded-2xl bg-[#fe2c02] px-8 py-16 lg:px-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-6">
-              <p className="font-mono-label text-black/60 mb-6">Start now — 14 days free</p>
+              <p className="font-mono-label text-black/60 mb-6">Mission control · online</p>
               <h2 className="font-display text-4xl sm:text-5xl lg:text-[56px] leading-[1.06] text-white">
-                See your <span className="italic">real</span> numbers.
+                Ready for <span className="italic">liftoff</span>?
               </h2>
               <p className="mt-6 text-[15px] text-white/80 max-w-md leading-relaxed">
-                One dashboard, every channel, one source of truth. Connect
-                Shopify in two minutes — no credit card, no sales call.
+                Tell us about your brand. A plan, a named team, and a timeline —
+                within 24 hours.
               </p>
             </div>
 
@@ -63,9 +63,9 @@ export default function FinalCTA() {
                     <span className="mx-auto w-12 h-12 rounded-full bg-white flex items-center justify-center mb-5">
                       <Check size={20} className="text-[#fe2c02]" />
                     </span>
-                    <p className="font-display text-3xl text-white mb-2">You're in.</p>
+                    <p className="font-display text-3xl text-white mb-2">Liftoff scheduled.</p>
                     <p className="text-sm text-white/80">
-                      We'll email your trial link shortly. Welcome to clarity.
+                      We'll reply within 24 hours with a plan, a team, and a timeline.
                     </p>
                   </motion.div>
                 ) : (
@@ -93,7 +93,7 @@ export default function FinalCTA() {
                     />
                     <input
                       className="lens-input"
-                      placeholder="yourstore.myshopify.com (optional)"
+                      placeholder="yourbrand.com (optional)"
                       value={form.store_url}
                       onChange={(e) => setForm({ ...form, store_url: e.target.value })}
                       data-testid="signup-store-input"
@@ -105,7 +105,7 @@ export default function FinalCTA() {
                       data-testid="signup-submit-btn"
                     >
                       {loading && <Loader2 size={15} className="animate-spin" />}
-                      Start free — no credit card
+                      Start your launch sequence
                     </button>
                   </motion.form>
                 )}
