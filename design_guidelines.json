@@ -1,0 +1,128 @@
+{
+  "theme": "dark",
+  "mood": "cinematic, luxury enterprise, Giga-style, serious, trustworthy, architectural",
+  "typography": {
+    "headings": {
+      "font": "Playfair Display, Cormorant Garamond, or local emilioDisplay",
+      "weight": "300",
+      "style": "whisper-thin, tight tracking (-0.05em), 48-66px fluid scaling",
+      "instruction": "DO NOT use Inter or standard Sans for headings. Use an elegant Serif to simulate emilioDisplay 300."
+    },
+    "body": {
+      "font": "Manrope, Inter, or local gigaSansText",
+      "weight": "400, 500",
+      "style": "clean, highly readable, normal tracking"
+    },
+    "stats": {
+      "font": "Inter",
+      "weight": "600",
+      "style": "tabular-nums for numeric metrics"
+    },
+    "micro_labels": {
+      "font": "Geist Mono, JetBrains Mono, or Roboto Mono",
+      "weight": "500",
+      "style": "uppercase, tracking-[0.2em], text-xs"
+    }
+  },
+  "colors": {
+    "background": {
+      "primary": "#0f0d0d",
+      "secondary": "#000000",
+      "tertiary": "#171615"
+    },
+    "surface": {
+      "card": "#171615",
+      "card_hover": "#262828",
+      "border": "rgba(255, 255, 255, 0.1)"
+    },
+    "text": {
+      "primary": "#ffffff",
+      "secondary": "#9ca3af",
+      "accent": "#fe2c02"
+    },
+    "accent": {
+      "primary": "#fe2c02",
+      "instruction": "Single accent Ember Red used ONLY as punctuation (e.g., small dot, active indicator, Final CTA card background)."
+    }
+  },
+  "layout": {
+    "max_width": "max-w-[1280px]",
+    "section_spacing": "py-20 md:py-24 lg:py-32",
+    "gap": "gap-20 md:gap-24 lg:gap-32",
+    "structure": "Architectural negative space, full-viewport atmospheric hero. 1280px max-width container for content.",
+    "grids": "Use bento grids (grid-cols-1 md:grid-cols-12) for layout. Asymmetric split for problem/solution (e.g. col-span-5 and col-span-7)."
+  },
+  "components": {
+    "buttons": {
+      "radius": "rounded-full (9999px)",
+      "style": "pill buttons. Primary CTA in header: ghost or frosted. Final CTA: solid.",
+      "interaction": "hover:scale-105 hover:bg-white/10 transition-all duration-300 ease-out"
+    },
+    "cards": {
+      "radius": "rounded-2xl (16px)",
+      "style": "Translucent frosted-glass with hairline white-alpha borders (border border-white/10). Solid cards for feature backgrounds. NO DROP SHADOWS.",
+      "depth": "Depth achieved via surface stepping (e.g. #000 base, #0f0d0d section, #171615 card, #262828 hover) instead of shadows."
+    }
+  },
+  "visual_enhancers": {
+    "borders": "border-white/10 or border-white/5 for hairline alpha borders",
+    "glassmorphism": "backdrop-blur-xl bg-white/5 border border-white/10 for translucent cards",
+    "shadows": "NONE. No box-shadows. Use background color contrast for depth.",
+    "textures": "Subtle noise overlay (opacity-20) to kill digital flatness and enhance cinematic feel."
+  },
+  "motion": {
+    "scroll": "Lenis smooth scrolling for momentum",
+    "parallax": "Subtle parallax on hero landscape image using framer-motion useScroll/useTransform",
+    "reveals": "Masked line-by-line reveal on load for H1. Staggered fade-up for feature sections.",
+    "marquee": "Slow editorial marquee for Trust Bar logos using react-fast-marquee"
+  },
+  "media": {
+    "hero_landscape": "https://images.unsplash.com/photo-1510134659073-54f147c0afc2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MDZ8MHwxfHNlYXJjaHwyfHxkYXJrJTIwZm9nJTIwbW91bnRhaW4lMjBsYW5kc2NhcGV8ZW58MHx8fHwxNzg0OTcyMzUxfDA&ixlib=rb-4.1.0&q=85",
+    "dashboard_mockups": [
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODd8MHwxfHNlYXJjaHwxfHxkYXNoYm9hcmQlMjBpbnRlcmZhY2UlMjBtb2NrdXB8ZW58MHx8fHwxNzg0OTcyMzU5fDA&ixlib=rb-4.1.0&q=85",
+      "https://images.unsplash.com/photo-1686061592689-312bbfb5c055?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODd8MHwxfHNlYXJjaHwyfHxkYXNoYm9hcmQlMjBpbnRlcmZhY2UlMjBtb2NrdXB8ZW58MHx8fHwxNzg0OTcyMzU5fDA&ixlib=rb-4.1.0&q=85"
+    ],
+    "testimonial_portrait": "https://images.unsplash.com/photo-1587397845856-e6cf49176c70?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTB8MHwxfHNlYXJjaHwxfHxtYW4lMjBmYWNlJTIwcG9ydHJhaXQlMjBncmF5c2NhbGV8ZW58MHx8fHwxNzg0OTcyMzU5fDA&ixlib=rb-4.1.0&q=85",
+    "logos": "Use Lucide icons (Hexagon, Triangle, Circle, Command, Box, Pyramid) colored #9ca3af (gray-400) for the Trust Bar monochrome logos."
+  },
+  "sections_breakdown": {
+    "nav": "Sticky nav, backdrop-blur-md bg-black/50, logo left, links center, 'Log in' ghost button + 'Start free trial' pill button right.",
+    "hero": "H1 'Know your real ROAS in one dashboard'. Subhead below. Primary CTA 'Start free — no credit card' pill, secondary 'Watch 90-sec demo'. Atmospheric landscape background (parallax). Floating product screenshot in translucent card overlapping the bottom.",
+    "trust_bar": "Qualifier text + 6-8 monochrome logos rolling in a slow marquee.",
+    "problem_solution": "Two-column asymmetric layout. Before (chaos, spreadsheets) vs After (clarity, dashboard).",
+    "features": "3 Core Feature Pillars alternating layout (image left/text right, then text left/image right). 1: Unified Revenue & Blended ROAS, 2: Customer & LTV Insights, 3: Automated Reporting. Use rounded-2xl for dashboard images.",
+    "testimonial": "Metrics-first. Huge stat '4.2x ROAS clarity'. Portrait of founder, grayscale.",
+    "pricing_teaser": "Minimal, 'Plans from $49/mo'.",
+    "final_cta": "Solid Ember Red (#fe2c02) card spanning max-width. Include full signup form inside (Name, Email, Store URL inputs) and submit button.",
+    "footer": "Lean monochrome footer. Links to secondary pages, copyright, minimal opacity text."
+  },
+  "accessibility": {
+    "contrast": "Ensure #9ca3af meets contrast against #0f0d0d. Text elements must be legible over landscape backgrounds.",
+    "motion": "Respect prefers-reduced-motion for the marquee and parallax.",
+    "testing": "All interactive elements (buttons, inputs) must have data-testid attributes."
+  },
+  "instructions_to_main_agent": [
+    "Install and use framer-motion for scroll reveals and kinetic typography.",
+    "Install and use @studio-freight/react-lenis for smooth scrolling.",
+    "Install and use react-fast-marquee for the trust bar logos.",
+    "Install and use lucide-react for icons.",
+    "Do not use Shadcn for layout sections. Build custom using HTML/Tailwind for creative freedom.",
+    "For the final CTA signup form, build a custom form using Tailwind.",
+    "Strictly follow the color palette. No other colors except grayscale and the single Ember Red accent.",
+    "Apply `data-testid` to all interactive elements."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "You tend to converge toward generic, 'on distribution' outputs. Avoid this. Make it highly cinematic and luxurious.",
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients.",
+    "Don't make generic centered layouts. Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters (12-24px blur). Never use completely transparent backgrounds where text is laid over images.",
+    "You MUST NOT apply universal transition. Eg: `transition: all`. Always add transitions for specific interactive elements.",
+    "You MUST NOT center align the app container, ie do not add `.App { text-align: center; }` in the css file.",
+    "Always use modern button styles like pill-shaped.",
+    "NEVER use AI assistant Emoji characters like 🤖🧠💭💡🔮🎯 etc for icons.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations. Static = dead.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Subtle grain textures, noise overlays, custom cursors, selection states, and loading animations: separates good from extraordinary.",
+    "Do not use generic placeholder image URLs."
+  ]
+}
